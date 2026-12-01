@@ -449,11 +449,14 @@ subsystem mem_buf_vm
 
 # LED class devices
 # Vibrator: the HAL runs as `system`; sysfs nodes are created root-owned by the
-# driver, so hand them over at uevent time (chown/chmod from init.target.rc runs
-# before the LED device is registered and does not take effect).
-/sys/class/leds/vibrator/state        0660    system    system
-/sys/class/leds/vibrator/duration     0660    system    system
-/sys/class/leds/vibrator/activate     0660    system    system
+# driver (module leds_qpnp_vibrator_ldo_tz, loaded after post-fs-data), so hand
+# them over at uevent time. Attribute form: <device path> <attr> <mode> <uid> <gid>.
+/sys/class/leds/vibrator                 state      0660    system    system
+/sys/class/leds/vibrator                 duration   0660    system    system
+/sys/class/leds/vibrator                 activate   0660    system    system
+/sys/devices/platform/soc/soc:vibrator_gpio/leds/vibrator  state     0660  system  system
+/sys/devices/platform/soc/soc:vibrator_gpio/leds/vibrator  duration  0660  system  system
+/sys/devices/platform/soc/soc:vibrator_gpio/leds/vibrator  activate  0660  system  system
 /sys/class/leds/red      delay_on     0640    system    system
 /sys/class/leds/red      delay_off    0640    system    system
 /sys/class/leds/red      breath       0640    system    system
