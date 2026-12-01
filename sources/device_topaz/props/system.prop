@@ -1,0 +1,21 @@
+# CNE
+persist.vendor.cne.feature=1
+
+# Media
+media.stagefright.thumbnail.prefer_hw_codecs=true
+
+# QTI
+ro.vendor.qti.va_aosp.support=1
+
+# Radio
+ril.subscription.types=NV,RUIM
+
+# WiFi display
+persist.debug.wfd.enable=1
+
+# RenderEngine: prime-cache pass aborts with "output buffer not gpu writeable"
+# on this port; skip it until the gralloc usage path is fixed.
+service.sf.prime_shader_cache=false
+debug.sf.prime_shader_cache.hole_punch=false
+debug.sf.prime_shader_cache.solid_layers=false
+debug.sf.prime_shader_cache.solid_dimmed_layers=false

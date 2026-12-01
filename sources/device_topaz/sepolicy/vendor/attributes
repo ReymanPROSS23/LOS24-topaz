@@ -1,0 +1,3 @@
+attribute hal_displayfeature_xiaomi;
+attribute hal_displayfeature_xiaomi_client;
+attribute hal_displayfeature_xiaomi_server;

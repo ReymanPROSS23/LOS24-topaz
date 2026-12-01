@@ -1,0 +1,11 @@
+# build outputs (uploaded as release assets)
+out/
+
+# not distributed in git: prebuilt kernel/modules and vendor blobs come from
+# https://github.com/xiaomi-topaz-dev
+sources/kernel/
+sources/vendor_topaz/
+
+*.log
+*.img
+*.zip

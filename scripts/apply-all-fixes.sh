@@ -1,0 +1,20 @@
+#!/bin/bash
+# Re-apply every local porting fix (idempotent). Run after `repo sync`.
+set -uo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+bash "$HERE/apply-local-fixes.sh"
+bash "$HERE/apply-local-fixes-vendor.sh"
+bash "$HERE/fix-sepolicy.sh"
+cd "$HOME/android" && python3 "$HERE/fix-treble-labeling.py"
+bash "$HERE/fix-kernel-headers.sh"
+bash "$HERE/fetch-missing-kernel-headers.sh"
+bash "$HERE/fix-compress-headers.sh"
+bash "$HERE/fix-kernel-uapi-user.sh"
+cd "$HOME/android" && python3 "$HERE/fix-sde-drm-include.py"
+cd "$HOME/android" && python3 "$HERE/fix-gralloc-sde-include.py"
+cd "$HOME/android" && python3 "$HERE/fix-sdm-format.py"
+cd "$HOME/android" && python3 "$HERE/fix-sepolicy-genfs.py"
+cd "$HOME/android" && python3 "$HERE/fix-boardconfig-audio.py"
+cd "$HOME/android" && python3 "$HERE/fix-audio-config-set.py"
+cd "$HOME/android" && python3 "$HERE/fix-device-mk.py"
+echo "ALL FIXES APPLIED"

@@ -1,0 +1,16 @@
+hal_client_domain(hal_secure_element_default, hal_nfc)
+
+get_prop(hal_secure_element, vendor_secure_element_prop)
+
+allow hal_secure_element_default boot_status_prop:file read;
+allow hal_secure_element_default hal_nfc_default:binder call;
+allow hal_secure_element_default nfc_vendor_data_file:dir { add_name read remove_name search write };
+allow hal_secure_element_default nfc_vendor_data_file:dir search;
+allow hal_secure_element_default nfc_vendor_data_file:file { append create getattr open read unlink write };
+allow hal_secure_element_default nfc_vendor_data_file:file { getattr open read setattr unlink write };
+allow hal_secure_element_default secure_element_device:chr_file { read write };
+allow hal_secure_element_default secure_element_vendor_data_file:dir { add_name remove_name search write };
+allow hal_secure_element_default secure_element_vendor_data_file:file { append create getattr open read setattr unlink write };
+allow hal_secure_element_default servicemanager:binder call;
+allow hal_secure_element_default vendor_data_file:dir { add_name remove_name write };
+allow hal_secure_element_default vendor_data_file:file { append create getattr open read unlink write };

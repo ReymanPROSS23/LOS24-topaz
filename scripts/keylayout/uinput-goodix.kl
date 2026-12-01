@@ -1,0 +1,4 @@
+# uinput-goodix is the Goodix HAL's gesture/navigation virtual input device.
+# It exposes KEY_UP/DOWN/LEFT/RIGHT/MENU/BACK/... and presses on the sensor were being
+# delivered as taps / key actions. No mappings = events are ignored by Android.
+# (Empty file on purpose.)

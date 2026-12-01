@@ -1,0 +1,12 @@
+get_prop(hal_nfc_default, vendor_nfc_prop)
+
+allow hal_nfc_default hal_secure_element_default:binder call;
+allow hal_nfc_default nfc_data_file:file getattr;
+allow hal_nfc_default nfc_device:chr_file { read write };
+allow hal_nfc_default nfc_vendor_data_file:dir { add_name getattr read remove_name search write };
+allow hal_nfc_default nfc_vendor_data_file:file { append create getattr open read setattr unlink write };
+allow hal_nfc_default nfc_vendor_debug_data_file:dir rw_dir_perms;
+allow hal_nfc_default nfc_vendor_debug_data_file:file create_file_perms;
+allow hal_nfc_default secure_element_vendor_data_file:dir search;
+allow hal_nfc_default secure_element_vendor_data_file:file { create getattr open read setattr unlink write };
+allow hal_nfc_default vendor_nfc_prop:property_service set;

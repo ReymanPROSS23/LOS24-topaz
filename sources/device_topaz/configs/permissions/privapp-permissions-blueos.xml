@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Permissions requested by the BlueOS build of Launcher3 that are not in the
+     AOSP allowlist. Without this file PackageManagerService throws and system_server
+     boots in a loop on Android 17. -->
+<permissions>
+    <privapp-permissions package="com.android.launcher3">
+        <permission name="android.permission.SCHEDULE_EXACT_ALARM"/>
+        <permission name="android.permission.CAPTURE_AUDIO_HOTWORD"/>
+    </privapp-permissions>
+</permissions>

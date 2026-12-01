@@ -1,0 +1,45 @@
+# Audio
+type audio_socket, file_type;
+type sysfs_audio_name, fs_type, sysfs_type;
+type sysfs_f0_value, fs_type, sysfs_type;
+type vendor_sysfs_audio_name, fs_type, sysfs_type;
+
+# Camera
+type camera_persist_file, file_type, mlstrustedobject, vendor_persist_type;
+
+# Diag
+type vendor_modem_data_file, data_file_type, file_type;
+
+# Display
+type vendor_sysfs_displayfeature, fs_type, sysfs_type;
+
+# DT2W
+type proc_tp_gesture, fs_type, proc_type;
+
+# Fingerprint
+type goodix_fingerprint_data_file, data_file_type, file_type, core_data_file_type;
+type sysfs_msm_subsys, fs_type, sysfs_type;
+type vendor_fingerprint_data_file, data_file_type, file_type;
+type vendor_fingerprint_data_file_fpdump, data_file_type, file_type;
+
+# Mac Address
+type vendor_mac_vendor_data_file, data_file_type, file_type, mlstrustedobject;
+
+# NFC
+type nfc_vendor_data_file, data_file_type, file_type;
+type nfc_vendor_debug_data_file, data_file_type, file_type;
+type secure_element_vendor_data_file, data_file_type, file_type;
+
+# Suspend
+type vendor_sysfs_suspend, fs_type, sysfs_type;
+
+# Touch
+type sysfs_tp_virtual_prox, fs_type, sysfs_type;
+
+# Thermal
+type sys_thermal_wifi_limit, fs_type, sysfs_type;
+type sys_thermal_flash_state, fs_type, sysfs_type;
+type thermal_data_file, data_file_type, file_type;
+
+# USB
+type sysfs_usbpd_device, fs_type, sysfs_type;

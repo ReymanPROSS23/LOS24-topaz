@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Redmi Note 12 4G NFC (topaz) for LineageOS 24.0.
+  Base: xiaomi-topaz-dev lineage-23.2 stack (last known working Android 16 build),
+  ported forward to lineage-24.0.  CAF sm6225 HALs stay on their 23.2 branches
+  (there is no public lineage-24.0 branch for bengal/sm6225 CAF).
+-->
+<manifest>
+  <remote name="topazdev" fetch="https://github.com/xiaomi-topaz-dev" />
+
+  <!-- Device, prebuilt kernel + modules, vendor blobs -->
+  <project path="device/xiaomi/topaz"
+           name="android_device_xiaomi_topaz"
+           remote="topazdev" revision="lineage-23.2" />
+  <project path="device/xiaomi/topaz-kernel"
+           name="android_device_xiaomi_topaz-kernel"
+           remote="topazdev" revision="lineage-23.2" clone-depth="1" />
+  <project path="vendor/xiaomi/topaz"
+           name="proprietary_vendor_xiaomi_topaz"
+           remote="topazdev" revision="lineage-23.2" clone-depth="1" />
+
+  <!-- CAF HALs for SM6225 / bengal -->
+  <project path="hardware/qcom-caf/sm6225/audio/primary-hal"
+           name="android_hardware_qcom_audio-ar"
+           remote="topazdev" revision="lineage-23.2-caf-sm6225" />
+  <project path="hardware/qcom-caf/sm6225/audio/pal"
+           name="android_vendor_qcom_opensource_arpal-lx"
+           remote="topazdev" revision="lineage-23.2-caf-sm6225" />
+  <project path="hardware/qcom-caf/sm6225/audio/agm"
+           name="android_vendor_qcom_opensource_agm"
+           remote="topazdev" revision="lineage-23.2-caf-sm6225" />
+  <project path="hardware/qcom-caf/sm6225/audio/graphservices"
+           name="android_vendor_qcom_opensource_audioreach-graphservices"
+           remote="topazdev" revision="lineage-23.2-caf-sm6225" />
+  <project path="hardware/qcom-caf/sm6225/display"
+           name="android_hardware_qcom_display"
+           remote="topazdev" revision="lineage-23.2-caf-sm6225" />
+  <project path="hardware/qcom-caf/sm6225/data-ipa-cfg-mgr"
+           name="android_vendor_qcom_opensource_data-ipa-cfg-mgr"
+           remote="topazdev" revision="lineage-23.2-caf-sm6225" />
+  <project path="hardware/qcom-caf/sm6225/dataipa"
+           name="android_vendor_qcom_opensource_dataipa"
+           remote="topazdev" revision="lineage-23.2-caf-sm6225" />
+
+  <!-- QSSI sepolicy for sm6225 (base device/qcom/sepolicy_vndr is not in the LOS manifest) -->
+  <project path="device/qcom/sepolicy_vndr"
+           name="android_device_qcom_sepolicy_vndr"
+           remote="topazdev" revision="lineage-23.2-caf-sm6225" />
+
+  <!-- Xiaomi HALs (sensors multihal, fingerprint, vintf) - not in the LOS manifest -->
+  <project path="hardware/xiaomi"
+           name="LineageOS/android_hardware_xiaomi"
+           remote="github" revision="lineage-24.0" />
+</manifest>

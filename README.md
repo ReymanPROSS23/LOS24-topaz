@@ -1,0 +1,72 @@
+# LineageOS 24.0 for Redmi Note 12 4G NFC (`topaz`)
+
+Unofficial LineageOS 24.0 (Android 17) build for the **Redmi Note 12 4G NFC** —
+`topaz`, Qualcomm SM6225 (Khaje). Tested on a real device.
+
+## Status: alpha
+
+Working: boot, display/touch, sound (speaker, mic, calls, ringtone), camera,
+fingerprint, NFC (including payments), LTE, Wi-Fi.
+
+Known issues: vibration only supports simple one-shot effects; Bluetooth A2DP
+needs controller firmware that is not part of the extracted vendor blobs.
+
+## Layout
+
+| Path | Contents |
+| --- | --- |
+| `README.md` | this file |
+| `manifests/topaz-local.xml` | local manifest (device tree, kernel, blobs, CAF HALs) |
+| `scripts/` | idempotent port fixes (`apply-all-fixes.sh`, `apply-device-fixes.sh`, …) |
+| `sources/device_topaz/` | our device tree (`device/xiaomi/topaz`) |
+| `out/` | build artifacts (not in git) |
+
+Prebuilt kernel, modules and vendor blobs are not stored in git — they come from
+the public repositories below.
+
+## Building
+
+```bash
+repo init -u https://github.com/LineageOS/android.git -b lineage-24.0
+mkdir -p .repo/local_manifests
+cp manifests/topaz-local.xml .repo/local_manifests/
+repo sync -j8 --force-sync
+
+# our device tree + fixes
+rsync -a sources/device_topaz/ device/xiaomi/topaz/
+bash scripts/apply-all-fixes.sh
+bash scripts/apply-device-fixes.sh
+
+source build/envsetup.sh
+export TARGET_UNOFFICIAL_BUILD_ID=LOS24-alpha
+breakfast topaz
+m bacon -j12
+```
+
+Requirements and notes:
+
+- the prebuilt kernel/modules and vendor blobs are taken from
+  [`xiaomi-topaz-dev`](https://github.com/xiaomi-topaz-dev)
+  (`android_device_xiaomi_topaz-kernel`, `proprietary_vendor_xiaomi_topaz`);
+- CAF HALs for SM6225 stay on their `lineage-23.2-caf-sm6225` branches;
+- `aw87xxx_acf.bin` (speaker amplifier calibration) must be extracted from your
+  own stock ROM into `device/xiaomi/topaz/configs/firmware/`;
+- flashing: `fastboot flash -S 256M super super.img` with `boot`/`vendor_boot`
+  from the same build, or `adb sideload` the OTA zip from Lineage recovery.
+
+## Notes on the port
+
+- display HAL: `hardware/qcom-caf/sm6225/display`, kernel without ION
+  (DMABUF heaps only), `vendor.gralloc.use_dma_buf_heaps=1`;
+- power HAL: SELinux label `hal_power_default_exec`;
+- audio: full 23.2 stack built from source (`graphservices` + `agm` + `pal`),
+  `usecaseIdLUT` fix, `AUDIO_FEATURE_ENABLED_EC_REF_CAPTURE`, SM6225 mixer;
+- fingerprint: empty keylayout for the `uinput-goodix` gesture device.
+
+## Credits
+
+Ported and maintained by [ReymanPROSS23](https://github.com/ReymanPROSS23)
+([Telegram](https://t.me/ReymanPROSS23)).
+
+Based on LineageOS 24.0 and the [xiaomi-topaz-dev](https://github.com/xiaomi-topaz-dev)
+device tree.
