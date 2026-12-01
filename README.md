@@ -6,10 +6,26 @@ Unofficial LineageOS 24.0 (Android 17) build for the **Redmi Note 12 4G NFC** �
 ## Status: alpha
 
 Working: boot, display/touch, sound (speaker, mic, calls, ringtone), camera,
-fingerprint, NFC (including payments), LTE, Wi-Fi.
+fingerprint, NFC (including payments), LTE, Wi-Fi, vibration (one-shot, waveform,
+lock screen / call patterns).
 
-Known issues: vibration only supports simple one-shot effects; Bluetooth A2DP
-needs controller firmware that is not part of the extracted vendor blobs.
+Known issues:
+
+- **Bluetooth A2DP** — pairing works, but the AV channel drops
+  (`avdt_on_l2cap_error`). The controller firmware lives in the `bluetooth`
+  partition (`/vendor/bt_firmware/image/`) and is present; the failure is in the
+  host stack/offload, still under investigation. LE Audio untested.
+- **Predefined haptics** — the QTI LED vibrator HAL (`vendor.qti.vibrator.service`)
+  reports no prebaked effects, so `CLICK`/`TICK`/`RINGTONE_*` effects are ignored
+  by the framework. Waveform effects (notifications, calls, custom patterns) work.
+- **Vibrate when ringing** is off in the default settings; enable
+  *Settings → Sound & vibration → Vibrate for calls*.
+- **AOD** — the display stays in `DOZE` (no `DOZE_SUSPEND`), so the device does
+  not enter suspend while AOD is on: higher battery drain than on devices with a
+  suspended doze mode. Turning AOD off restores normal screen-off behaviour.
+- **Scoped storage** — apps that need "All files access" (e.g. VLC) have it
+  denied by default and will hang on playback until granted in
+  *Settings → Apps → <app> → Special access → All files access*.
 
 ## Layout
 
