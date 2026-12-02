@@ -99,17 +99,17 @@ on post-fs-data
     chmod 0660 /sys/class/leds/led:torch/brightness
     chown system system /sys/class/leds/led:torch/brightness
     chmod 0660 /sys/class/leds/vibrator/state
-    chown system system /sys/class/leds/vibrator/state
+    chown root system /sys/class/leds/vibrator/state
     chmod 0660 /sys/class/leds/vibrator/duration
-    chown system system /sys/class/leds/vibrator/duration
+    chown root system /sys/class/leds/vibrator/duration
     chmod 0660 /sys/class/leds/vibrator/activate
-    chown system system /sys/class/leds/vibrator/activate
-    chmod 0660 /sys/devices/platform/soc/soc:pwm_vibrator/leds/vibrator/state
-    chown system system /sys/devices/platform/soc/soc:pwm_vibrator/leds/vibrator/state
-    chmod 0660 /sys/devices/platform/soc/soc:pwm_vibrator/leds/vibrator/duration
-    chown system system /sys/devices/platform/soc/soc:pwm_vibrator/leds/vibrator/duration
-    chmod 0660 /sys/devices/platform/soc/soc:pwm_vibrator/leds/vibrator/activate
-    chown system system /sys/devices/platform/soc/soc:pwm_vibrator/leds/vibrator/activate
+    chown root system /sys/class/leds/vibrator/activate
+    chmod 0660 /sys/devices/platform/soc/soc:vibrator_gpio/leds/vibrator/state
+    chown root system /sys/devices/platform/soc/soc:vibrator_gpio/leds/vibrator/state
+    chmod 0660 /sys/devices/platform/soc/soc:vibrator_gpio/leds/vibrator/duration
+    chown root system /sys/devices/platform/soc/soc:vibrator_gpio/leds/vibrator/duration
+    chmod 0660 /sys/devices/platform/soc/soc:vibrator_gpio/leds/vibrator/activate
+    chown root system /sys/devices/platform/soc/soc:vibrator_gpio/leds/vibrator/activate
 
 #odm-battery
    chmod 0664 /sys/class/qcom-battery/odm_battery/batt_manufacturer

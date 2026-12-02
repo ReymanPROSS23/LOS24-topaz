@@ -86,3 +86,56 @@ Ported and maintained by [ReymanPROSS23](https://github.com/ReymanPROSS23)
 
 Based on LineageOS 24.0 and the [xiaomi-topaz-dev](https://github.com/xiaomi-topaz-dev)
 device tree.
+
+## Установка (alpha-3)
+
+Два равноценных пути, оба проверены на устройстве.
+
+### 1. Через Lineage recovery + sideload (рекомендуется)
+
+`ash
+# из папки с образами релиза (boot.img, vendor_boot.img, dtbo.img, init_boot.img,
+# recovery.img, vbmeta.img, vbmeta_system.img)
+fastboot flash boot_a boot.img
+fastboot flash boot_b boot.img
+fastboot flash vendor_boot_a vendor_boot.img
+fastboot flash vendor_boot_b vendor_boot.img
+fastboot flash dtbo_a dtbo.img
+fastboot flash dtbo_b dtbo.img
+fastboot flash init_boot_a init_boot.img
+fastboot flash init_boot_b init_boot.img
+fastboot flash recovery_a recovery.img
+fastboot flash recovery_b recovery.img
+fastboot flash vbmeta_a vbmeta.img
+fastboot flash vbmeta_b vbmeta.img
+fastboot flash vbmeta_system_a vbmeta_system.img
+fastboot flash vbmeta_system_b vbmeta_system.img
+
+fastboot reboot recovery     # должно подняться меню Lineage recovery
+# в recovery: Apply update -> Apply from ADB
+adb sideload LOS24-*.zip
+`
+
+При переходе с другой прошивки (Android 15 и ниже) **обязателен сброс данных**:
+в recovery Factory reset -> Format data/factory reset.
+
+### 2. Через OrangeFox
+
+OrangeFox R12 для 	opaz ставит payload-OTA сам: Install -> zip -> затем
+Wipe -> Format Data -> Reboot. Проверено.
+
+### Если телефон ушёл в fastboot и не грузится
+
+`ash
+fastboot set_active a
+fastboot erase misc
+fastboot reboot
+`
+
+## Recovery
+
+Recovery на 	opaz обязан быть **ramdisk-only** (ядро берётся из oot) и
+содержать исправленный init.recovery.qcom.rc: наш контроллер USB называется
+4e00000.dwc3, а унаследованный от 23.2 rc ждал 600000.dwc3, из-за чего
+init залипал и USB/adb/sideload в recovery не работали. Оба фикса уже в
+device/xiaomi/topaz (BoardConfig.mk, ootdir/etc/init.recovery.qcom.rc).

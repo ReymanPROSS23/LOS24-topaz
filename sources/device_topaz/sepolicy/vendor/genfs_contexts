@@ -18,7 +18,8 @@ genfscon sysfs /sys/devices/platform/soc/soc:fpc1020/wakeup u:object_r:sysfs_wak
 genfscon sysfs /sys/devices/platform/soc/soc:fpc1020/wakeup(/.*?) u:object_r:sysfs_wakeup:s0
 
 # Vibrator
-genfscon sysfs /devices/platform/soc/soc:pwm_vibrator/leds/vibrator u:object_r:sysfs_leds:s0
+genfscon sysfs /devices/platform/soc/soc:pwm_vibrator/leds/vibrator u:object_r:sysfs_vibrator:s0
+genfscon sysfs /devices/platform/soc/soc:vibrator_gpio/leds/vibrator u:object_r:sysfs_vibrator:s0
 
 # Wakeup
 genfscon sysfs /devices/platform/soc/1c40000.qcom,spmi/spmi-0/spmi0-00/1c40000.qcom,spmi:qcom,pm2250@0:qcom,qpnp-smblite/power_supply/battery/wakeup u:object_r:sysfs_wakeup:s0

@@ -68,3 +68,16 @@ fastboot flash vendor_boot vendor_boot.img
 fastboot reboot recovery
 adb sideload LOS24-24.0-topaz-alpha-*.zip
 ```
+
+## alpha-3 (2026-12-02)
+
+- **Recovery**: собран ramdisk-only (`BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true`) — только
+  такой образ принимает бутлоадер topaz. Исправлен USB в recovery: rc ждал `a600000.dwc3`,
+  наше ядро отдаёт `4e00000.dwc3`. Теперь adb и sideload работают в recovery на обоих слотах.
+- **Вибрация**: HAL вибратора переведён на `user system` (AOSP init.rc отдаёт узлы
+  `/sys/class/leds/vibrator/*` группе `system`). Раньше HAL под root без `CAP_DAC_OVERRIDE`
+  получал EACCES и молча уходил в input-ff фолбэк — framework писал «finished», мотор молчал.
+- Проверено: установка OTA-зипа через Lineage recovery (sideload) и через OrangeFox; вибрация
+  (one-shot, waveform, звонки), звук/микрофон/звонки, фонарь.
+- `recovery.img` в релизе — тот же образ, что и в payload зипа, отдельно прошивать не обязательно,
+  если вы уже на прошлой сборке.
