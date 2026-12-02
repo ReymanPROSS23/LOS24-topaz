@@ -141,7 +141,7 @@ Requirements and notes:
 ## Releases
 
 Builds are published as GitHub releases of this repository (zip + fastboot image
-set + recovery). Latest: [`alpha-3`](../../releases/tag/alpha-3).
+set + recovery). Latest: [`alpha-3`](https://github.com/ReymanPROSS23/LOS24-topaz/releases/tag/alpha-3).
 
 ## Credits
 
@@ -150,3 +150,4 @@ Ported and maintained by [ReymanPROSS23](https://github.com/ReymanPROSS23)
 
 Based on LineageOS 24.0 and the [xiaomi-topaz-dev](https://github.com/xiaomi-topaz-dev)
 device tree.
+

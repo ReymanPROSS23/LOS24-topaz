@@ -141,7 +141,7 @@ m bacon -j12
 ## Релизы
 
 Сборки публикуются как GitHub-релизы этого репозитория (zip + набор образов для
-fastboot + recovery). Актуальный: [`alpha-3`](../../releases/tag/alpha-3).
+fastboot + recovery). Актуальный: [`alpha-3`](https://github.com/ReymanPROSS23/LOS24-topaz/releases/tag/alpha-3).
 
 ## Благодарности
 
@@ -150,3 +150,4 @@ fastboot + recovery). Актуальный: [`alpha-3`](../../releases/tag/alpha
 
 На основе LineageOS 24.0 и дерева устройства
 [xiaomi-topaz-dev](https://github.com/xiaomi-topaz-dev).
+
