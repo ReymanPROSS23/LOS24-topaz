@@ -93,7 +93,7 @@ device tree.
 
 ### 1. Через Lineage recovery + sideload (рекомендуется)
 
-`ash
+```ash
 # из папки с образами релиза (boot.img, vendor_boot.img, dtbo.img, init_boot.img,
 # recovery.img, vbmeta.img, vbmeta_system.img)
 fastboot flash boot_a boot.img
@@ -114,7 +114,7 @@ fastboot flash vbmeta_system_b vbmeta_system.img
 fastboot reboot recovery     # должно подняться меню Lineage recovery
 # в recovery: Apply update -> Apply from ADB
 adb sideload LOS24-*.zip
-`
+```
 
 При переходе с другой прошивки (Android 15 и ниже) **обязателен сброс данных**:
 в recovery Factory reset -> Format data/factory reset.
@@ -138,4 +138,5 @@ Recovery на 	opaz обязан быть **ramdisk-only** (ядро берёт�
 содержать исправленный init.recovery.qcom.rc: наш контроллер USB называется
 4e00000.dwc3, а унаследованный от 23.2 rc ждал 600000.dwc3, из-за чего
 init залипал и USB/adb/sideload в recovery не работали. Оба фикса уже в
-device/xiaomi/topaz (BoardConfig.mk, ootdir/etc/init.recovery.qcom.rc).
+device/xiaomi/topaz (BoardConfig.mk, 
+ootdir/etc/init.recovery.qcom.rc).
